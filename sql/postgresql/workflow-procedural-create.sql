@@ -121,15 +121,15 @@ end;
 select define_function_args ('workflow_case_log_entry__new','entry_id,content_type;workflow_case_log_entry,case_id,action_id,comment,comment_mime_type,creation_user,creation_ip,package_id');
 
 create or replace function workflow_case_log_entry__new (
-    integer,                  -- entry_id
-    varchar,                  -- content_type
-    integer,                  -- case_id
-    integer,                  -- action_id
-    varchar,                  -- comment
-    varchar,                  -- comment_mime_type
-    integer,                  -- creation_user
-    varchar,                  -- creation_ip
-    integer                   -- package_id
+    arg_entry_id integer,
+    arg_content_type varchar,
+    arg_case_id integer,
+    arg_action_id integer,
+    arg_comment varchar,
+    arg_comment_mime_type varchar,
+    arg_creation_user integer,
+    arg_creation_ip varchar,
+    arg_package_id integer
 ) returns integer as '
 declare
     p_item_id           alias for $1;
